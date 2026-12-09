@@ -24,4 +24,14 @@ const fibonacci = (count) => {
     return terms.slice(0, count);
 };
 
-module.exports = { isPrime, fibonacci };
+const factorial = (number) => {
+    let result = 1;
+
+    for (let factor = 2; factor <= number; factor = factor + 1) {
+        result = result * factor;
+    }
+
+    return result;
+};
+
+module.exports = { isPrime, fibonacci, factorial };
