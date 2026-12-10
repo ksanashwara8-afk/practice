@@ -10,9 +10,12 @@ const onePass = ([...numbers], i = 0) => {
 };
 
 const bubbleSortNumbers = ([...numbers], limit = numbers.length - 1) => {
+    if (numbers[0] === undefined) return [];
     const result = onePass(numbers);
-    return limit > 0 ? bubbleSortNumbers(result, limit - 1) : numbers;
+    return limit > 0 ? bubbleSortNumbers(result, limit - 1) : result;
 };
 
 console.log("Orignal : ", numbers);
 console.log("Sorted : ", bubbleSortNumbers(numbers));
+
+console.log(bubbleSortNumbers([]));
