@@ -1,8 +1,8 @@
-const isNumberOutOfOrder = (left, right) => left > right;
+const isNumberOutOfOrder = (left, right) => left < right;
 const isStringOutOfOrder = (left, right) => left.length > right.length;
-const makeOdd = (n) => (n % 2 === 0 ? n - 1 : n);
 
 const onePass = ([...numbers], order) => {
+    let swapped = false;
     for (let i = 0; i < numbers.length - 1; i++) {
         const state = order(numbers[i], numbers[i + 1]);
 
@@ -10,37 +10,36 @@ const onePass = ([...numbers], order) => {
             const first = numbers[i];
             numbers[i] = numbers[i + 1];
             numbers[i + 1] = first;
+            swapped = true;
         }
-        console.log(numbers);
     }
-    return numbers;
+    return [numbers, swapped];
 };
 
 const bubbleSort = ([...numbers], order, limit = numbers.length - 1) => {
-    if (numbers[0] === undefined) return [];
+    if (numbers.length <= 1) return numbers;
 
-    const result = onePass(numbers, order);
-    // const state = order(numbers[limit - 1], numbers[limit]);
-    // if (limit === (numbers.length - 1) / 2 && state === false) return result;
+    const [result, swapped] = onePass(numbers, order);
+    if (!swapped && limit <= 1) return result;
 
-    return limit > 2 ? bubbleSort(result, order, limit - 1) : result;
+    return bubbleSort(result, order, limit - 1);
 };
 
 const main = () => {
     const numbers = [4, 3, 1, 5, 2];
     console.log("Orignal : ", numbers);
     console.log("Sorted : ", bubbleSort(numbers, isNumberOutOfOrder));
-    // console.log(
-    //     "Strings sorted by first alphabet: ",
-    //     bubbleSort(["pear", "apple", "Zebra", "banana"], isNumberOutOfOrder),
-    // );
-    // console.log(
-    //     "Strings sorted by length: ",
-    //     bubbleSort(
-    //         ["pear", "apple", "Zebra", "kiwi", "banana", "pie"],
-    //         isStringOutOfOrder,
-    //     ),
-    // );
+    console.log(
+        "Strings sorted by first alphabet: ",
+        bubbleSort(["pear", "apple", "Zebra", "banana"], isNumberOutOfOrder),
+    );
+    console.log(
+        "Strings sorted by length: ",
+        bubbleSort(
+            ["pear", "apple", "Zebra", "kiwi", "banana", "pie"],
+            isStringOutOfOrder,
+        ),
+    );
 };
 
 main();
