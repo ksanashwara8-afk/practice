@@ -1,4 +1,4 @@
-const isNumberOutOfOrder = (left, right) => left < right;
+const isNumberOutOfOrder = (left, right) => left > right;
 const isStringOutOfOrder = (left, right) => left.length > right.length;
 
 const onePass = ([...numbers], order) => {
@@ -27,6 +27,7 @@ const bubbleSort = ([...numbers], order, limit = numbers.length - 1) => {
 
 const main = () => {
     const numbers = [4, 3, 1, 5, 2];
+    console.log("Sorted : ", bubbleSort(a, isNumberOutOfOrder));
     console.log("Orignal : ", numbers);
     console.log("Sorted : ", bubbleSort(numbers, isNumberOutOfOrder));
     console.log(
