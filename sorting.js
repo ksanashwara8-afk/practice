@@ -1,59 +1,61 @@
-const isStringOutOfOrder = (left, right) => left.length > right.length;
-const isNumberOutOfOrder = (left, right) => left > right;
+const counted = () => {
+    const compare = (left, right) => {
+        compare.calls++;
+        return left - right;
+    };
 
-const onePass = ([...numbers], order, i = 0) => {
-    if (order(numbers[i], numbers[i + 1])) {
-        const first = numbers[i];
-        numbers[i] = numbers[i + 1];
-        numbers[i + 1] = first;
+    compare.calls = 0;
+    return compare;
+};
+
+const onePass = ([...numbers], order) => {
+    let swapped = false;
+    for (let i = 0; i < numbers.length - 1; i++) {
+        if (order(numbers[i], numbers[i + 1]) > 0) {
+            const first = numbers[i];
+            numbers[i] = numbers[i + 1];
+            numbers[i + 1] = first;
+            swapped = true;
+        }
     }
-    return i > numbers.length ? numbers : onePass(numbers, order, i + 1);
+    return [numbers, swapped];
 };
 
-const bubbleSortNumbers = ([...numbers], order, limit = numbers.length - 1) => {
-    if (numbers[0] === undefined) return [];
-    const result = onePass(numbers, order);
-    return limit > 0 ? bubbleSortNumbers(result, order, limit - 1) : result;
+const bubbleSort = ([...numbers], order, limit = numbers.length - 1) => {
+    if (numbers.length <= 1) return numbers;
+
+    const [result, swapped] = onePass(numbers, order);
+
+    if (!swapped || limit <= 2) return result;
+
+    return bubbleSort(result, order, limit - 1);
 };
 
-const oneStringPass = ([...strings], order, i = 0) => {
-    if (order(strings[i].length, strings[i + 1].length)) {
-        const first = strings[i];
-        strings[i] = strings[i + 1];
-        strings[i + 1] = first;
-    }
-    return i > strings.length - 3
-        ? strings
-        : oneStringPass(strings, order, i + 1);
-};
+const scrambled = [];
+const ascending = [];
 
-const bubbleSortStrings = ([...strings], order, limit = strings.length - 1) => {
-    if (strings[0] === undefined) return [];
-    const result = oneStringPass(strings, order);
-    return limit > 0 ? bubbleSortStrings(result, order, limit - 1) : result;
-};
+for (let index = 0; index < 100; index++) {
+    scrambled.push((index * 7919) % 1009);
+    ascending.push(index);
+}
 
-const main = () => {
-    const numbers = [5, 2, 4, 1, 3, 8, 1];
+const datasets = [
+    ["scrambled", scrambled],
+    ["already sorted", ascending],
+];
 
-    console.log("Orignal : ", numbers);
-    console.log("Sorted : ", bubbleSortNumbers(numbers, isNumberOutOfOrder));
+for (const [label, data] of datasets) {
+    const forBubble = counted();
+    bubbleSort(data, forBubble);
 
-    console.log("Empty array : ", bubbleSortNumbers([], isNumberOutOfOrder));
+    const forBuiltIn = counted();
+    data.toSorted(forBuiltIn);
+
     console.log(
-        "Strings sorted by first alphabet: ",
-        bubbleSortNumbers(
-            ["pear", "apple", "Zebra", "banana"],
-            isNumberOutOfOrder,
-        ),
+        label,
+        "bubble:",
+        forBubble.calls,
+        "built-in:",
+        forBuiltIn.calls,
     );
-    console.log(
-        "Strings sorted by length: ",
-        bubbleSortStrings(
-            ["pear", "apple", "Zebra", "kiwi", "banana", "pie"],
-            isNumberOutOfOrder,
-        ),
-    );
-};
-
-main();
+}

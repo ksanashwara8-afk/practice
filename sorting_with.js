@@ -22,6 +22,7 @@ const onePass = ([...numbers], order) => {
             numbers[i + 1] = first;
             swapped = true;
         }
+        console.log(numbers);
     }
     return [numbers, swapped];
 };
@@ -50,7 +51,6 @@ const main = () => {
     console.log(bubbleSort(people, (left, right) => left.age - right.age));
 
     const numbers = [10, 9, 1, 100, 25];
-
     console.log(numbers.sort((left, right) => left - right));
 };
 
