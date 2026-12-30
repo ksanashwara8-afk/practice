@@ -1,0 +1,26 @@
+▶ isPrime
+  [32m✔ should return false for 1 [90m(0.352084ms)[39m[39m
+  [32m✔ should return true for 7 [90m(0.060667ms)[39m[39m
+  [32m✔ should return true for 5 [90m(0.429667ms)[39m[39m
+  [32m✔ should return false for 9 [90m(0.073625ms)[39m[39m
+  [32m✔ should return true [90m(0.074667ms)[39m[39m
+[32m✔ isPrime [90m(1.600833ms)[39m[39m
+▶ fibonacci
+  [32m✔ should return [] [90m(0.372ms)[39m[39m
+  [32m✔ should return [0] [90m(0.112292ms)[39m[39m
+  [32m✔ should return [0,1,1] [90m(0.06675ms)[39m[39m
+  [32m✔ should return 10 elements [90m(0.0665ms)[39m[39m
+[32m✔ fibonacci [90m(0.772208ms)[39m[39m
+▶ factorial
+  [32m✔ should return 1 [90m(0.109708ms)[39m[39m
+  [32m✔ should return 2 [90m(0.045333ms)[39m[39m
+  [32m✔ should return 3 [90m(0.120333ms)[39m[39m
+[32m✔ factorial [90m(0.361167ms)[39m[39m
+[34mℹ tests 12[39m
+[34mℹ suites 3[39m
+[34mℹ pass 12[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 71.472[39m
